@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="Maroon Simple Fitness Logo (1).png" alt="Treiner Store Logo" />
+    </div>
+  </header>
+
+  <main>
+    <h1>LOGIN</h1>
+
+    <form>
+      <input type="text" placeholder="Faça seu login" required />
+      <input type="password" placeholder="Sua senha" required />
+      <button type="submit" class="btn-login">Login</button>
+    </form>
+
+    <div class="social-login">
+      <p>ENTRE COM</p>
+      <img src="imagens-treinerstore/google.png" alt="Google" />
+    </div>
+
+    
+    <div class="voltar-inicio">
+      <a href="index.html">Voltar para o Início</a>
+    </div>
+  </main>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+    }
+
+    header {
+      padding: 10px 20px;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 100px;
+    }
+
+    main {
+      max-width: 400px;
+      margin: 40px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    input {
+      padding: 12px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      background: #d9d9d9;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .btn-login {
+      background: #174c88;
+      color: white;
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+    }
+
+    .social-login {
+      margin-top: 30px;
+    }
+
+    .social-login p {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .social-login img {
+      height: 30px;
+      cursor: pointer;
+    }
+
+    .voltar-inicio {
+      margin-top: 50px;
+    }
+
+    .voltar-inicio a {
+      text-decoration: none;
+      color: #174c88;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    @media (max-width: 500px) {
+      .logo img {
+        height: 100px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .btn-login {
+        width: 100%;
+      }
+    }
+  </style>
+
+</body>
+</html>

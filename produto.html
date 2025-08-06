@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalhes do Produto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <div class="top-bar">FRETE GRÁTIS NAS COMPRAS ACIMA DE R$ 149,99</div>
+  <header>
+    <div class="logo">
+        <img src="Maroon Simple Fitness Logo (1).png" alt="Logo da Loja">
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="product-image"><img id="produto-imagem" src="" alt="Imagem do Produto"></div>
+    <div class="product-details">
+      <h1 id="produto-nome">Nome do Produto</h1>
+      <p id="produto-preco">R$ 0,00</p>
+      <div class="sizes">
+        <button onclick="selecionarTamanho(this)">P</button>
+        <button onclick="selecionarTamanho(this)">M</button>
+        <button onclick="selecionarTamanho(this)">G</button>
+      </div>
+      <div class="quantity">
+        <button onclick="alterarQuantidade(-1)">-</button>
+        <span id="quantidade">1</span>
+        <button onclick="alterarQuantidade(1)">+</button>
+      </div>
+      <button class="buy-button">Finalizar e ir para o carrinho</button>
+    </div>
+  </div>
+
+  <script>
+    
+    const nome = localStorage.getItem('produto_nome');
+    const preco = localStorage.getItem('produto_preco');
+    const imagem = localStorage.getItem('produto_imagem');
+
+    document.getElementById('produto-nome').innerText = nome;
+    document.getElementById('produto-preco').innerText = 'R$ ' + preco;
+    document.getElementById('produto-imagem').src = imagem;
+
+    
+    let quantidade = 1;
+    function alterarQuantidade(valor) {
+      quantidade = Math.max(1, quantidade + valor);
+      document.getElementById('quantidade').innerText = quantidade;
+    }
+
+
+    function selecionarTamanho(botao) {
+      document.querySelectorAll('.sizes button').forEach(btn => btn.classList.remove('selected'));
+      botao.classList.add('selected');
+    }
+
+    
+    document.querySelector('.buy-button').addEventListener('click', () => {
+      const tamanhoSelecionado = document.querySelector('.sizes button.selected');
+      if (!tamanhoSelecionado) {
+        alert('Por favor, selecione um tamanho!');
+        return;
+      }
+
+      const tamanho = tamanhoSelecionado.innerText;
+      const produto = {
+        nome: nome,
+        preco: preco,
+        imagem: imagem,
+        tamanho: tamanho,
+        quantidade: quantidade
+      };
+
+      localStorage.setItem('produto_carrinho', JSON.stringify(produto));
+      window.location.href = 'carrinho.html';
+    });
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #fff; }
+
+    .top-bar {
+      background: #f5f5f5;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    header {
+      padding: 10px 20px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 100px;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .product-image img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 10px;
+    }
+
+    .product-details {
+      width: 100%;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .product-details h1 {
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .product-details p {
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .sizes, .quantity {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .sizes button, .quantity button {
+      padding: 8px 16px;
+      background: #f5f5f5;
+      border: 1px solid #ccc;
+      cursor: pointer;
+    }
+
+    .sizes button.selected {
+      background-color: #174c88;
+      color: white;
+      border-color: #174c88;
+    }
+
+    .buy-button {
+      padding: 12px;
+      width: 100%;
+      max-width: 250px;
+      background: #174c88;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 50px;
+        padding: 50px;
+      }
+
+      .product-details {
+        align-items: flex-start;
+      }
+
+      .product-details h1, .product-details p {
+        text-align: left;
+      }
+    }
+  </style>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="Maroon Simple Fitness Logo (1).png" alt="Treiner Store Logo">
+    </div>
+
+    <div class="icons">
+      <a href="buscar.html" title="Buscar">
+        <span class="material-icons-outlined">search</span>
+      </a>
+      <a href="login.html" title="Entrar">
+        <span class="material-icons-outlined">person</span>
+        Entrar
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <h1>DADOS PESSOAIS</h1>
+    <form>
+      <input type="text" placeholder="NOME COMPLETO" required>
+      <input type="text" placeholder="CPF" required>
+      <input type="email" placeholder="E-MAIL" required>
+      <input type="tel" placeholder="TELEFONE" required>
+      <input type="password" placeholder="SENHA" required>
+      <input type="password" placeholder="CONFIRMAR SENHA" required>
+      <a href="pagamento.html" class="checkout-btn">FINALIZAR COMPRA</a>
+
+    </form>
+  </main>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #fff; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .logo img {
+      height: 150px;
+    }
+
+    .icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .icons a {
+      text-decoration: none;
+      color: #333;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+    }
+
+    .icons .material-icons-outlined {
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 500px;
+      margin: 30px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    input {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      width: 100%;
+      background: #d9d9d9;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .submit-btn {
+      background: #174c88;
+      color: white;
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .logo img {
+        height: 100px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .submit-btn {
+        width: 100%;
+      }
+    }
+  </style>
+
+</body>
+</html>

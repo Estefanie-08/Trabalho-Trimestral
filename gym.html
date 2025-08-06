@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treiner Store</title>
+  <link rel="stylesheet" href="style.css" />
+  
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+</head>
+<body>
+
+  
+  <div class="top-banner">
+    FRETE GRÁTIS NAS COMPRAS ACIMA DE R$ 149,99
+  </div>
+
+  
+  <header>
+    <div class="container">
+      
+      <div class="logo">
+        <img src="Maroon Simple Fitness Logo (1).png" alt="Treiner Store" />
+        <a href="index.html" class="btn-voltar">← VOLTAR PARA A PÁGINA INICIAL</a>
+
+      </div>
+
+    
+      <button class="menu-toggle" id="menu-toggle">
+        <span class="material-icons-outlined">menu</span>
+      </button>
+
+    
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="lancamentos.html">LANÇAMENTOS</a></li>
+          <li><a href="modafitness.html">MODA FITNESS</a></li>
+          <li><a href="gym.html">GYM</a></li>
+          <li><a href="50.html" class="promo">50% OFF</a></li>
+        </ul>
+      </nav>
+
+  
+      <div class="icons">
+        
+        <a href="buscar.html" title="Buscar">
+          <span class="material-icons-outlined">search</span>
+        </a>
+        <a href="login.html" class="login" title="Entrar">Entrar</a>
+      </div>
+    </div>
+  </header>
+
+  
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('nav-links');
+
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+  </script>
+
+<section class="produtos">
+  <div class="produto">
+    <img src="imagens-treinerstore/4-conjuntopreto.png" alt="Bermuda Black">
+    <h3>Bermuda Black</h3>
+    <p>R$ 48,99</p>
+    <button onclick="selecionarProduto('Bermuda Preta', 48.99, 'imagens-treinerstore/4-conjuntopreto.png')">COMPRE</button>
+    
+  </div>
+
+  <div class="produto">
+    <img src="imagens-treinerstore/4-leggingroxa.png" alt="Legging Azul Marinha">
+    <h3>Legging Azul Marinha</h3>
+    <p>R$ 85,59</p>
+    <button onclick="selecionarProduto('Legging Azul Marinha', 85.59, 'imagens-treinerstore/4-leggingroxa.png')">COMPRE</button>
+    
+  </div>
+
+  <div class="produto">
+    <img src="imagens-treinerstore/4-leggingpreta.png" alt="Legging Black">
+    <h3>Legging Black</h3>
+    <p>R$ 94,54</p>
+    <button onclick="selecionarProduto('Legging Preta', 94.54, 'imagens-treinerstore/4-leggingpreta.png')">COMPRE</button>
+  </div>
+
+  <div class="produto">
+    <img src="imagens-treinerstore/4-leggingazul.png" alt="Legging Azul Marinho">
+    <h3>Legging Azul Marinho</h3>
+    <p>R$ 59,79</p>
+    <button onclick="selecionarProduto('Legging Azul', 59.79, 'imagens-treinerstore/4-leggingazul.png')">COMPRE</button>
+
+  </div>
+
+  <div class="produto">
+    <img src="imagens-treinerstore/4-leggingvermelha.png" alt="legging vermelha">
+    <h3>Legging Red</h3>
+    <p>R$ 48,99</p>
+    <button onclick="selecionarProduto('Legging Red', 48.99, 'imagens-treinerstore/4-leggingvermelha.png')">COMPRE</button>
+  </div>
+
+  <div class="produto">
+    <img src="imagens-treinerstore/4-top.png" alt="Top">
+    <h3>Top Cruzado</h3>
+    <p>R$ 102,39</p>
+    <button onclick="selecionarProduto('Top Cruzado', 102.39, 'imagens-treinerstore/4-top.png')">COMPRE</button>
+  </div>
+
+  <div class="produto">
+    <img src="imagens-treinerstore/4-conjuntopreto.png" alt="conjunto black">
+    <h3>Conjunto Black</h3>
+    <p>R$ 159,69</p>
+    <button onclick="selecionarProduto('Conjunto Black', 159.69, 'imagens-treinerstore/4-conjuntopreto.png')">COMPRE</button>
+  </div>
+
+  <div class="produto">
+    <img src="imagens-treinerstore/4-legginglaranja.png " alt="legging laranja">
+    <h3>Legging Definição</h3>
+    <p>R$ 102,29</p>
+    <button onclick="selecionarProduto('Legging Definição', 102.29, 'imagens-treinerstore/4-legginglaranja.png')">COMPRE</button>
+  </div>
+
+</section>
+
+ <footer class="footer">
+  <div class="footer-top">
+    <a href="sobre.html">SOBRE NÓS</a>
+    <a href="#">DIREITOS RESERVADOS</a>
+    <a href="formasdepagamento.html">FORMAS DE PAGAMENTO</a>
+  </div>
+
+  <div class="footer-middle">
+    <p>INSIRA SEU E-MAIL PARA RECEBER NOSSAS NOTIFICAÇÕES</p>
+    <form class="newsletter-form">
+      <input type="email" placeholder="SEU E-MAIL AQUI" required>
+      <button type="submit">ENVIAR</button>
+    </form>
+  </div>
+
+  <div class="footer-bottom">
+    <a href="https://wa.me/seunumero" target="_blank" class="whatsapp-icon">
+      <span class="material-icons-outlined">whatsapp</span>
+    </a>
+  </div>
+
+  
+</footer>
+
+<script>
+  function selecionarProduto(nome, preco, imagem) {
+    localStorage.setItem('produto_nome', nome);
+    localStorage.setItem('produto_preco', preco);
+    localStorage.setItem('produto_imagem', imagem);
+    window.location.href = 'produto.html';
+  }
+</script>
+
+</body>
+</html>
